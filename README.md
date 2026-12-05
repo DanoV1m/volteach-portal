@@ -11,11 +11,11 @@
 </p>
 
 <p>
-  <a href="#interface-showcase">Showcase</a> ·
-  <a href="#system--security-architecture">Architecture</a> ·
-  <a href="#core-features">Features</a> ·
-  <a href="#quick-start">Quick Start</a> ·
-  <a href="#security-hardening">Security</a>
+  <a href="#workspace-preview"><img src="https://img.shields.io/badge/Workspace-Preview-0F233C?style=for-the-badge&logo=googlechrome&logoColor=67E8F9" alt="Workspace Preview"/></a>
+  <a href="#system--security-architecture"><img src="https://img.shields.io/badge/System-Architecture-0F233C?style=for-the-badge&logo=diagramsdotnet&logoColor=67E8F9" alt="Architecture"/></a>
+  <a href="#core-features"><img src="https://img.shields.io/badge/Core-Features-0F233C?style=for-the-badge&logo=react&logoColor=67E8F9" alt="Features"/></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick-Start-0F233C?style=for-the-badge&logo=gnubash&logoColor=67E8F9" alt="Quick Start"/></a>
+  <a href="#security-hardening"><img src="https://img.shields.io/badge/Security-Hardening-0F233C?style=for-the-badge&logo=shield&logoColor=34D399" alt="Security"/></a>
 </p>
 
 </div>
@@ -24,10 +24,10 @@
 
 **Live Portal:** [volteach-portal.web.app](https://volteach-portal.web.app)
 
-## Interface Showcase
+## Workspace Preview
 
 <p align="center">
-  <img src="volteach-app/assets/screenshot.png" width="92%" alt="VOLTEACH Portal Interface"/>
+  <img src="docs/assets/portal-preview.svg" width="100%" alt="VOLTEACH Dark-Mode Workspace Preview"/>
 </p>
 
 ## System & Security Architecture
@@ -38,6 +38,10 @@
 
 <p align="center">
   <img src="docs/assets/calculators-flow.svg" width="100%" alt="VOLTEACH Engineering Workspace Modules"/>
+</p>
+
+<p align="center">
+  <img src="docs/assets/auth-sync-flow.svg" width="100%" alt="VOLTEACH Auth, Data Sync and AI Proxy Lifecycle"/>
 </p>
 
 ## Core Features

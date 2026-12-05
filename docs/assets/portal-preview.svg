@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="310" viewBox="0 0 900 310" role="img">
+  <title>VOLTEACH Dark-Mode Workspace Preview</title>
+  <defs>
+    <linearGradient id="ui-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070D17"/>
+      <stop offset="1" stop-color="#0F1E34"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="898" height="308" rx="14" fill="url(#ui-bg)" stroke="#28567B" stroke-width="1.5"/>
+
+  <!-- Top App Bar -->
+  <rect x="2" y="2" width="896" height="40" rx="13" fill="#0A1526"/>
+  <line x1="2" y1="42" x2="898" y2="42" stroke="#1E3A5F"/>
+  <circle cx="22" cy="22" r="5" fill="#EF4444"/>
+  <circle cx="38" cy="22" r="5" fill="#F59E0B"/>
+  <circle cx="54" cy="22" r="5" fill="#10B981"/>
+  <text x="76" y="26" font-family="Consolas, monospace" font-size="12" fill="#94A3B8">https://volteach-portal.web.app</text>
+  <rect x="744" y="10" width="136" height="24" rx="12" fill="#102C44" stroke="#38BDF8"/>
+  <text x="812" y="26" font-family="Arial, sans-serif" font-size="11" fill="#67E8F9" font-weight="700" text-anchor="middle">VOLTEACH PORTAL</text>
+
+  <!-- Left Panel: EE Calculators -->
+  <rect x="20" y="58" width="265" height="232" rx="10" fill="#0B192C" stroke="#28567B"/>
+  <text x="36" y="82" font-family="Arial, sans-serif" font-size="13" fill="#67E8F9" font-weight="700">EE CALCULATORS</text>
+  <rect x="36" y="96" width="233" height="32" rx="6" fill="#132A46" stroke="#38BDF8"/>
+  <text x="48" y="116" font-family="Arial, sans-serif" font-size="11.5" fill="#F1F5F9" font-weight="600">Ohm's Law &amp; Power (V · I · R · P)</text>
+  <rect x="36" y="136" width="233" height="32" rx="6" fill="#102238" stroke="#1E4160"/>
+  <text x="48" y="156" font-family="Arial, sans-serif" font-size="11.5" fill="#CBD5E1">Parallel Req &amp; Voltage Divider</text>
+  <rect x="36" y="176" width="233" height="32" rx="6" fill="#102238" stroke="#1E4160"/>
+  <text x="48" y="196" font-family="Arial, sans-serif" font-size="11.5" fill="#CBD5E1">RC Time Constant (τ = RC, fc)</text>
+  <rect x="36" y="216" width="233" height="32" rx="6" fill="#102238" stroke="#1E4160"/>
+  <text x="48" y="236" font-family="Arial, sans-serif" font-size="11.5" fill="#CBD5E1">dB · Freq ↔ Period · HEX/BIN</text>
+  <text x="36" y="274" font-family="Consolas, monospace" font-size="10.5" fill="#34D399">Real-time client computation</text>
+
+  <!-- Center Panel: Syllabi & Courses -->
+  <rect x="303" y="58" width="294" height="232" rx="10" fill="#0B192C" stroke="#28567B"/>
+  <text x="319" y="82" font-family="Arial, sans-serif" font-size="13" fill="#67E8F9" font-weight="700">ACADEMIC SYLLABI (13+)</text>
+  <rect x="319" y="96" width="124" height="26" rx="6" fill="#173A57" stroke="#38BDF8"/>
+  <text x="381" y="113" font-family="Arial, sans-serif" font-size="11" fill="#BAE6FD" font-weight="700" text-anchor="middle">Ruppin 4Y / 5Y</text>
+  <rect x="451" y="96" width="130" height="26" rx="6" fill="#102238" stroke="#1E4160"/>
+  <text x="516" y="113" font-family="Arial, sans-serif" font-size="11" fill="#CBD5E1" text-anchor="middle">Technion · TAU · BGU</text>
+  <rect x="319" y="134" width="262" height="44" rx="8" fill="#102238" stroke="#1E4160"/>
+  <text x="331" y="153" font-family="Arial, sans-serif" font-size="11.5" fill="#F1F5F9" font-weight="700">Signals &amp; Systems · Control Theory</text>
+  <text x="331" y="169" font-family="Arial, sans-serif" font-size="10.5" fill="#94A3B8">Drive Lectures · Past Exams · Summaries</text>
+  <rect x="319" y="188" width="262" height="44" rx="8" fill="#102238" stroke="#1E4160"/>
+  <text x="331" y="207" font-family="Arial, sans-serif" font-size="11.5" fill="#F1F5F9" font-weight="700">Digital Logic · Computer Architecture</text>
+  <text x="331" y="223" font-family="Arial, sans-serif" font-size="10.5" fill="#94A3B8">Exam Simulator · Marathon Flashcards</text>
+  <text x="319" y="274" font-family="Consolas, monospace" font-size="10.5" fill="#FBBF24">Google Drive Picker + Community</text>
+
+  <!-- Right Panel: KaTeX Formula + AI Explainer -->
+  <rect x="615" y="58" width="265" height="232" rx="10" fill="#0B192C" stroke="#818CF8"/>
+  <text x="631" y="82" font-family="Arial, sans-serif" font-size="13" fill="#A5B4FC" font-weight="700">FORMULA NOTEBOOK + AI</text>
+  <rect x="631" y="96" width="233" height="52" rx="8" fill="#07111E" stroke="#31516F"/>
+  <text x="747" y="120" font-family="Consolas, monospace" font-size="14" fill="#F8FAFC" text-anchor="middle">ω₀ = 1 / √(LC)</text>
+  <text x="747" y="138" font-family="Arial, sans-serif" font-size="10.5" fill="#67E8F9" text-anchor="middle">KaTeX Rendered · PDF Export</text>
+  <rect x="631" y="158" width="233" height="94" rx="8" fill="#111C33" stroke="#6366F1"/>
+  <text x="643" y="178" font-family="Arial, sans-serif" font-size="11.5" fill="#A5B4FC" font-weight="700">AI Formula Explainer (/api/gemini)</text>
+  <text x="643" y="198" font-family="Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Intuition &amp; physical meaning</text>
+  <text x="643" y="216" font-family="Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Variable units &amp; constraints</text>
+  <text x="643" y="234" font-family="Arial, sans-serif" font-size="10.5" fill="#CBD5E1">• Concrete numeric example</text>
+  <text x="631" y="274" font-family="Consolas, monospace" font-size="10.5" fill="#34D399">Firestore Sync / LocalStorage</text>
+</svg>
