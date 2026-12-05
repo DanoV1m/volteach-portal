@@ -6,62 +6,71 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+const MAX_PROMPT_LENGTH = 2000;
+
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
-  app.use(express.json());
+  app.disable("x-powered-by");
+  app.use((_req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    next();
+  });
 
-  // API endpoint for Gemini
+  app.use(express.json({ limit: "32kb" }));
+
+  // Server-side proxy endpoint for Gemini (keeps GEMINI_API_KEY off the client)
   app.post("/api/gemini", async (req, res) => {
     try {
-      const { prompt } = req.body;
-      if (!prompt) {
-        return res.status(400).json({ error: "Prompt is required" });
+      const { prompt } = req.body ?? {};
+      if (typeof prompt !== "string" || prompt.trim().length === 0) {
+        return res.status(400).json({ error: "Prompt must be a non-empty string." });
+      }
+      if (prompt.length > MAX_PROMPT_LENGTH) {
+        return res.status(400).json({ error: `Prompt exceeds ${MAX_PROMPT_LENGTH} characters.` });
       }
 
       const apiKey = process.env.GEMINI_API_KEY;
       if (!apiKey) {
-        return res.status(500).json({ error: "GEMINI_API_KEY is not configured on the server." });
+        return res.status(503).json({ error: "GEMINI_API_KEY is not configured on the server." });
       }
 
-      const ai = new GoogleGenAI({
-        apiKey: apiKey,
-        httpOptions: {
-          headers: {
-            'User-Agent': 'aistudio-build',
-          }
-        }
-      });
+      const ai = new GoogleGenAI({ apiKey });
+      const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
       const response = await ai.models.generateContent({
-        model: "gemini-2.0-flash",
+        model,
         contents: prompt,
       });
 
-      res.json({ text: response.text });
-    } catch (error: any) {
-      console.error("Gemini API server-side error:", error);
-      res.status(500).json({ error: error?.message || "Internal server error" });
+      res.json({ text: response.text ?? "" });
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Internal server error";
+      console.error("Gemini API server-side error:", message);
+      res.status(500).json({ error: "Failed to generate explanation." });
     }
   });
 
   // Collect Web Vitals from production clients (sendBeacon payload)
   app.post('/api/vitals', (req, res) => {
-    const { name, value, rating, path: urlPath } = req.body as {
+    const { name, value, rating, path: urlPath } = (req.body ?? {}) as {
       name?: string;
       value?: number;
       rating?: string;
       path?: string;
     };
-    if (name && value !== undefined) {
+    if (name && typeof value === 'number' && Number.isFinite(value)) {
       const badge =
         rating === 'good' ? '✅' :
         rating === 'needs-improvement' ? '⚠️' : '❌';
       const display =
         name === 'CLS'
-          ? (value as number).toFixed(3)
-          : `${Math.round(value as number)}ms`;
+          ? value.toFixed(3)
+          : `${Math.round(value)}ms`;
       console.log(`[Vitals] ${badge} ${name}: ${display}  path=${urlPath ?? '/'}`);
     }
     res.status(204).end();
@@ -77,7 +86,7 @@ async function startServer() {
   } else {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
-    app.get('*', (req, res) => {
+    app.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

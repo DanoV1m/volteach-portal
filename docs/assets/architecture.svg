@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="270" viewBox="0 0 900 270" role="img">
+  <title>VOLTEACH System &amp; Security Architecture</title>
+  <defs>
+    <linearGradient id="a-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080E18"/>
+      <stop offset="1" stop-color="#0E1E33"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9Z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="898" height="268" rx="14" fill="url(#a-bg)" stroke="#28567B" stroke-width="1.5"/>
+  <text x="24" y="32" font-family="Arial, sans-serif" font-size="15" fill="#67E8F9" font-weight="700">SYSTEM &amp; SECURITY ARCHITECTURE</text>
+
+  <!-- Client SPA -->
+  <rect x="24" y="54" width="240" height="186" rx="10" fill="#0B192C" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="144" y="78" font-family="Arial, sans-serif" font-size="14" fill="#F1F5F9" font-weight="700" text-anchor="middle">Browser SPA (Vite + React 19)</text>
+  <rect x="40" y="94" width="208" height="30" rx="6" fill="#132A46" stroke="#2D6A94"/>
+  <text x="144" y="113" font-family="Arial, sans-serif" font-size="11.5" fill="#BAE6FD" text-anchor="middle">Syllabi, Calculators &amp; KaTeX</text>
+  <rect x="40" y="134" width="208" height="30" rx="6" fill="#132A46" stroke="#2D6A94"/>
+  <text x="144" y="153" font-family="Arial, sans-serif" font-size="11.5" fill="#BAE6FD" text-anchor="middle">XSS Sanitizer &amp; LocalStorage</text>
+  <rect x="40" y="174" width="208" height="30" rx="6" fill="#132A46" stroke="#2D6A94"/>
+  <text x="144" y="193" font-family="Arial, sans-serif" font-size="11.5" fill="#BAE6FD" text-anchor="middle">Google Drive Picker + Web Vitals</text>
+
+  <!-- Arrows -->
+  <path d="M264 108 H332" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M264 188 H332" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Express Proxy -->
+  <rect x="336" y="54" width="250" height="86" rx="10" fill="#0B192C" stroke="#10B981" stroke-width="1.5"/>
+  <text x="461" y="78" font-family="Arial, sans-serif" font-size="13.5" fill="#34D399" font-weight="700" text-anchor="middle">Express Security Proxy (server.ts)</text>
+  <text x="461" y="100" font-family="Arial, sans-serif" font-size="11.5" fill="#CBD5E1" text-anchor="middle">POST /api/gemini (Server-Only Key)</text>
+  <text x="461" y="120" font-family="Arial, sans-serif" font-size="11" fill="#94A3B8" text-anchor="middle">HSTS · X-Frame-Options · Prompt Cap</text>
+
+  <!-- Firebase Services -->
+  <rect x="336" y="154" width="250" height="86" rx="10" fill="#0B192C" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="461" y="178" font-family="Arial, sans-serif" font-size="13.5" fill="#FBBF24" font-weight="700" text-anchor="middle">Firebase Auth &amp; Cloud Firestore</text>
+  <text x="461" y="200" font-family="Arial, sans-serif" font-size="11.5" fill="#CBD5E1" text-anchor="middle">UID-Scoped Rules · Immutable XP/Level</text>
+  <text x="461" y="220" font-family="Arial, sans-serif" font-size="11" fill="#94A3B8" text-anchor="middle">/config/{docId} Locked (read/write: false)</text>
+
+  <!-- Right Column: External & Automation -->
+  <path d="M586 96 H648" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M586 196 H648" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="652" y="54" width="224" height="86" rx="10" fill="#0B192C" stroke="#818CF8" stroke-width="1.5"/>
+  <text x="764" y="78" font-family="Arial, sans-serif" font-size="13.5" fill="#A5B4FC" font-weight="700" text-anchor="middle">Google Gemini API</text>
+  <text x="764" y="100" font-family="Arial, sans-serif" font-size="11.5" fill="#CBD5E1" text-anchor="middle">Formula Explainer (Hebrew)</text>
+  <text x="764" y="120" font-family="Arial, sans-serif" font-size="11" fill="#94A3B8" text-anchor="middle">GEMINI_API_KEY via Server Env</text>
+
+  <rect x="652" y="154" width="224" height="86" rx="10" fill="#0B192C" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="764" y="178" font-family="Arial, sans-serif" font-size="13.5" fill="#67E8F9" font-weight="700" text-anchor="middle">GitHub Actions CI &amp; Sync</text>
+  <text x="764" y="200" font-family="Arial, sans-serif" font-size="11.5" fill="#CBD5E1" text-anchor="middle">TypeCheck + Vitest + Build</text>
+  <text x="764" y="220" font-family="Arial, sans-serif" font-size="11" fill="#94A3B8" text-anchor="middle">12h Admin CSV Registry Sync</text>
+</svg>

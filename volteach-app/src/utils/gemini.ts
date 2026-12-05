@@ -1,14 +1,12 @@
-const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
-
-let _runtimeKey: string | null = null;
-
-export function setGeminiKey(key: string) {
-  _runtimeKey = key;
+/**
+ * Requests a concise Hebrew formula explanation via the server-side /api/gemini proxy.
+ * Keeps GEMINI_API_KEY strictly on the server and never exposes credentials in browser bundles.
+ */
+export function setGeminiKey(_key: string): void {
+  // Deprecated no-op retained for backward compatibility; keys live on the server.
 }
 
 export async function explainFormula(name: string, eq: string): Promise<string> {
-  if (!_runtimeKey) throw new Error('NO_KEY');
-
   const prompt = `אתה מורה להנדסת חשמל. הסבר את הנוסחה הבאה בעברית בצורה קצרה וברורה לסטודנט.
 
 שם הנוסחה: ${name}
@@ -22,16 +20,23 @@ export async function explainFormula(name: string, eq: string): Promise<string> 
 
 היה תמציתי — 4 שורות קצרות בסך הכל.`;
 
-  const res = await fetch(`${ENDPOINT}?key=${_runtimeKey}`, {
+  const res = await fetch('/api/gemini', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.7, maxOutputTokens: 400 },
-    }),
+    body: JSON.stringify({ prompt }),
   });
 
-  if (!res.ok) throw new Error(`Gemini error: ${res.status}`);
+  if (res.status === 503 || res.status === 500) {
+    const payload = await res.json().catch(() => ({}));
+    if (typeof payload?.error === 'string' && payload.error.includes('GEMINI_API_KEY')) {
+      throw new Error('NO_KEY');
+    }
+  }
+
+  if (!res.ok) {
+    throw new Error(`Gemini error: ${res.status}`);
+  }
+
   const data = await res.json();
-  return data.candidates?.[0]?.content?.parts?.[0]?.text ?? 'לא ניתן היה לקבל הסבר.';
+  return data.text ?? 'לא ניתן היה לקבל הסבר.';
 }

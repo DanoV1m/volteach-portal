@@ -7,24 +7,24 @@ service cloud.firestore {
     }
 
     // Standard high-security global helpers
-    function isSignedIn() { 
-      return request.auth != null; 
+    function isSignedIn() {
+      return request.auth != null;
     }
-    
-    function isValidId(id) { 
-      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
-    
-    function incoming() { 
-      return request.resource.data; 
+
+    function incoming() {
+      return request.resource.data;
     }
-    
-    function existing() { 
-      return resource.data; 
+
+    function existing() {
+      return resource.data;
     }
-    
-    function isOwner(userId) { 
-      return isSignedIn() && request.auth.uid == userId; 
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
     }
 
     // 2. User Profiles - Master records containing info of registered student profiles
@@ -57,10 +57,9 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt;
     }
 
-    // 4. App config (API keys) — read by any signed-in user, write by admin only
+    // 4. Server config locked down from all client reads/writes (secrets belong on server only)
     match /config/{docId} {
-      allow read: if isSignedIn();
-      allow write: if isSignedIn() && request.auth.token.email == 'vimidan99@gmail.com';
+      allow read, write: if false;
     }
 
     // 5. Community Shared Resources

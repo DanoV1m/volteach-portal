@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img">
+  <title>VOLTEACH — Electrical Engineering Learning Portal</title>
+  <defs>
+    <linearGradient id="v-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080E18"/>
+      <stop offset="0.6" stop-color="#0F233C"/>
+      <stop offset="1" stop-color="#0B1524"/>
+    </linearGradient>
+    <filter id="v-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="1" y="1" width="898" height="188" rx="14" fill="url(#v-bg)" stroke="#28567B" stroke-width="1.5"/>
+  <path d="M10 26V10H36 M864 10H890V26 M10 164V180H36 M864 180H890V164" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.9"/>
+
+  <!-- Subtle circuit grid -->
+  <path d="M40 150 H260 L290 120 H420" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <path d="M520 45 H710 L740 75 H860" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  <circle cx="420" cy="120" r="3" fill="#38BDF8" opacity="0.5"/>
+  <circle cx="520" cy="45" r="3" fill="#38BDF8" opacity="0.5"/>
+
+  <!-- Voltage Bolt Badge -->
+  <g transform="translate(56 46)">
+    <rect x="0" y="0" width="96" height="96" rx="18" fill="#0B1B2E" stroke="#38BDF8" stroke-width="1.8"/>
+    <path d="M54 18 L28 54 H48 L42 78 L68 42 H48 Z" fill="#FBBF24" stroke="#FDE68A" stroke-width="1.2" filter="url(#v-glow)"/>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="178" y="82" font-family="Arial, sans-serif" font-size="38" fill="#F8FAFC" font-weight="800" letter-spacing="1.5">VOLTEACH</text>
+  <text x="178" y="112" font-family="Arial, sans-serif" font-size="16" fill="#67E8F9" font-weight="600">Electrical &amp; Electronics Engineering Student Portal</text>
+  <text x="178" y="138" font-family="Arial, sans-serif" font-size="13" fill="#94A3B8">Syllabi (13+ Israeli Institutions) · EE Calculators · LaTeX Formula Notebook · Exam Simulator · AI Tutor</text>
+
+  <!-- Right Oscilloscope Accent -->
+  <g transform="translate(726 52)">
+    <rect x="0" y="0" width="136" height="84" rx="10" fill="#07111E" stroke="#28567B"/>
+    <path d="M12 44 C24 16 36 16 48 44 C60 72 72 72 84 44 C96 16 108 16 124 44" fill="none" stroke="#22D3EE" stroke-width="2.5" filter="url(#v-glow)"/>
+    <text x="14" y="74" font-family="Consolas, monospace" font-size="10" fill="#94A3B8">REACT 19 · TS · FIREBASE</text>
+  </g>
+</svg>
